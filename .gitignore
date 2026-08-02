@@ -1,0 +1,38 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+extension/app
+extension-key.pem
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.env
+extension/_metadata/
+release/*.zip
+release/*.tar.gz
+release/_inspect*/
+
+# Extension signing / local Chrome artifacts — never commit
+*.pem
+extension.pem
+extension.crx
+extension-key.pub.b64
+chromium/

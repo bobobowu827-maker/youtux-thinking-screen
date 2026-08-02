@@ -1,0 +1,86 @@
+{
+  "manifest_version": 3,
+  "name": "Youtux 思考屏",
+  "version": "2.11.0",
+  "description": "YouTube / Bilibili 思考屏：碎念、可自定义 DeepSeek 整理 Prompt、Obsidian 直写。",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAurFlTcueb2xr/FKuMAkkNaXsolH8WOvrVJpYBNSdW0zwuoVF5xpS4CFKOH4A4LHs10ZFCguT7kghEMqpkIpufFl9Y46qYhJlQeeO7tw0xdvnxaUwmBFBXwpvTcn7KSgjqST/ATubRAut78sr2B0v7MCb+mvjI1YiY4HgqRKCgsUmp+ozRhfyeyCZlpKpTh1rMptdLvBhErZikzQLwf2McSZLjs6ToAX0bEV2lqboj8W2IgeWsu612N06/qJfJBv6E/DEQs2SU67quKHz4QtkG//C8TDmV43cwuauFOIc9O9u+7Bs9YOn3Hp6UrNO1xNzeNGfhDNgvgOV+xAkElN3CQIDAQAB",
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "activeTab",
+    "scripting",
+    "declarativeNetRequest",
+    "declarativeNetRequestWithHostAccess"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://youtube.com/*",
+    "https://youtu.be/*",
+    "https://youtube-transcript.ai/*",
+    "https://www.bilibili.com/*",
+    "https://bilibili.com/*",
+    "https://api.bilibili.com/*",
+    "https://aisubtitle.hdslb.com/*",
+    "https://*.bilivideo.com/*",
+    "https://player.bilibili.com/*",
+    "https://api.deepseek.com/*",
+    "https://b23.tv/*",
+    "http://b23.tv/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ruleset_1",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*", "https://youtube.com/*"],
+      "js": ["content/hotkey-guard.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://www.bilibili.com/video/*", "https://bilibili.com/video/*"],
+      "js": ["content/hotkey-guard.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://www.youtube.com/*", "https://youtube.com/*"],
+      "js": ["content/youtux-extras.js", "content/thinking-panel.js", "content/youtube-focus.js"],
+      "css": ["content/youtube-focus.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://www.bilibili.com/video/*", "https://bilibili.com/video/*"],
+      "js": ["content/youtux-extras.js", "content/thinking-panel.js", "content/bilibili-focus.js"],
+      "css": ["content/bilibili-focus.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "切换思考屏（YouTube / Bilibili）"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["content/*"],
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://youtube.com/*",
+        "https://www.bilibili.com/*",
+        "https://bilibili.com/*"
+      ]
+    }
+  ],
+  "externally_connectable": {
+    "matches": ["http://localhost:*/*", "https://localhost:*/*"]
+  }
+}

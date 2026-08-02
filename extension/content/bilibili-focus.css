@@ -1,0 +1,122 @@
+/*
+ * Bilibili thinking-screen — full-viewport split:
+ * left = player (fills remaining width), right = panel.
+ */
+
+html.youtux-focus {
+  --youtux-panel-width: 400px;
+  --youtux-stage-bg: #0a0a0a;
+}
+
+html.youtux-focus,
+html.youtux-focus body {
+  overflow: hidden !important;
+  height: 100% !important;
+  background: var(--youtux-stage-bg) !important;
+}
+
+/* Kill page chrome */
+html.youtux-focus .bili-header,
+html.youtux-focus #biliMainHeader,
+html.youtux-focus .bili-header__bar,
+html.youtux-focus .international-header,
+html.youtux-focus .nav-link-ul,
+html.youtux-focus .right-container,
+html.youtux-focus .right-container-inner,
+html.youtux-focus #danmukuBox,
+html.youtux-focus .recommend-list,
+html.youtux-focus .video-page-special-card,
+html.youtux-focus .video-page-game-card,
+html.youtux-focus .video-page-operator-card,
+html.youtux-focus .ad-report,
+html.youtux-focus .slide-ad,
+html.youtux-focus #activity_vote,
+html.youtux-focus .reply-wrapper,
+html.youtux-focus #comment,
+html.youtux-focus #commentapp,
+html.youtux-focus .bili-comment,
+html.youtux-focus .video-toolbar-container,
+html.youtux-focus .video-toolbar-left,
+html.youtux-focus .video-toolbar-right,
+html.youtux-focus .video-info-container,
+html.youtux-focus .video-desc,
+html.youtux-focus .video-tag-container,
+html.youtux-focus .copyright,
+html.youtux-focus .vcd,
+html.youtux-focus .float-nav,
+html.youtux-focus .fixed-nav,
+html.youtux-focus .bilibili-player-video-top,
+html.youtux-focus .bpx-player-top-wrap,
+html.youtux-focus footer,
+html.youtux-focus .footer {
+  display: none !important;
+}
+
+/* Flatten wrappers so we can pin the player stage */
+html.youtux-focus #app,
+html.youtux-focus .app_container,
+html.youtux-focus .video-container-v1,
+html.youtux-focus #mirror-vdcon,
+html.youtux-focus .left-container,
+html.youtux-focus .left-container-under-player {
+  margin: 0 !important;
+  padding: 0 !important;
+  max-width: none !important;
+  width: auto !important;
+  background: transparent !important;
+}
+
+html.youtux-focus .left-container-under-player {
+  display: none !important;
+}
+
+/* Full-bleed player stage (left of thinking panel) */
+html.youtux-focus #bilibili-player,
+html.youtux-focus .bilibili-player,
+html.youtux-focus .bpx-player-container,
+html.youtux-focus [class*='bpx-player-container'] {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: calc(100vw - var(--youtux-panel-width)) !important;
+  height: 100vh !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  z-index: 2147483000 !important;
+  background: #000 !important;
+}
+
+html.youtux-focus .bpx-player-video-area,
+html.youtux-focus .bpx-player-primary-area,
+html.youtux-focus .bpx-player-video-wrap,
+html.youtux-focus .bpx-player-video-perch,
+html.youtux-focus .bpx-player-container .bpx-player-video-wrap video,
+html.youtux-focus #bilibili-player video {
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+  object-fit: contain !important;
+}
+
+html.youtux-focus .bpx-player-control-wrap,
+html.youtux-focus .bpx-player-control-entity {
+  z-index: 2 !important;
+}
+
+/* Panel */
+html.youtux-focus #youtux-thinking-root {
+  display: block !important;
+}
+
+#youtux-thinking-root {
+  display: none;
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: var(--youtux-panel-width, 400px);
+  height: 100vh;
+  z-index: 2147483646;
+  box-sizing: border-box;
+  box-shadow: -8px 0 24px rgba(0, 0, 0, 0.35);
+}
